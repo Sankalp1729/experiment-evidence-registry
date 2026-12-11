@@ -1,15 +1,28 @@
 # Experiment Evidence Registry
 
+## Problem
+
 Turn saved experiment summaries into release gates that can be traced back to exact report and policy bytes. The dashboard shows completed checks and holds, including real cases where a headline model metric improved while another operational criterion failed.
 
-## Run the demo
+## Decision
+
+Release when all project gates pass. Policy v1 applies point thresholds to saved metrics. For example, it sets a credit AUC floor of 0.70 and a PSI ceiling of 0.10. An interval-aware policy and threshold sensitivity remain separate work.
+
+## What did not work
+
+Three v1 releases were held. The earlier forecast missed the service floor, the earlier fraud threshold exceeded its cost cap, and the original DocuMind reranker missed its Hit@3 gate. These are historical v1 receipts.
+
+## Limitations
+
+The registry v1 reads earlier forecasts and fraud results and evaluates illustrative point gates. It reports rule outcomes for exact evidence bytes. A database administrator can modify local storage.
+
+## Reproduce in three commands
 
 Use Python 3.11 from this directory.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements-lock.txt
 python -m registry.cli register reports/fixture.json
-python -m registry.cli verify reports/fixture.json
 python -m uvicorn registry.api:app --host 127.0.0.1 --port 8102
 ```
 
@@ -34,10 +47,32 @@ Get-ChildItem reports/observed/*.json | ForEach-Object {
 The gate values demonstrate deployment review mechanics. They do not replace domain approval. The [observed inputs](reports/observed) are aggregate projections of saved portfolio runs, and the [registry results](reports/registry-evaluation.json) record duplicate and tamper checks.
 
 ```powershell
-python -m pip install -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements-lock.txt
 python -m pytest -q
 ```
+
+## Data licences
+
+The fixture is repository-authored synthetic data. The observed aggregates cite their underlying sources. Use the respective publisher terms for source data. MIT applies to the registry code. [Source inventory](reports/provenance.json)
+
+## AI assistance
 
 Development, tests and documentation were prepared with Codex assistance. The observed receipts are anchored in saved outputs. Synthetic inputs are labelled.
 
 The Docker build recipe loads the observed example receipts at image build time. After building the image, bind port 8102 to loopback for a local container demo.
+
+## Results
+
+| Historical policy v1 result | Count |
+| --- | ---: |
+| Observed reports | 6 |
+| Passed | 3 |
+| Held | 3 |
+
+The gate checks use point metrics. [Registry evaluation](reports/registry-evaluation.json)
+
+## Evidence index
+
+[Historical evaluation and published inputs](reports) · [Stage A smoke protocol](docs/STAGE-A-SMOKE.md).
+
+[Stage A smoke protocol](docs/STAGE-A-SMOKE.md) · [Learning notes](docs/LEARN/stage-a.md).
