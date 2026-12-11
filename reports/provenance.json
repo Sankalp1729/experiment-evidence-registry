@@ -1,0 +1,38 @@
+{
+  "credit-scorecard": {
+    "input_folder": "01-credit-risk-scorecard",
+    "input_report": "metrics.json",
+    "input_sha256": "ec0c4f5e50c8c6a0a1e23746c642e663bf554841cfbbb32a416ad3ba2eaac03e",
+    "normalized_input": "reports/observed/credit-scorecard.json"
+  },
+  "retail-forecasting": {
+    "input_folder": "02-demand-forecasting",
+    "input_report": "metrics.json",
+    "input_sha256": "8485bb88baf0e009b98ae589e1c22b8cfd2834ba54b14c1c496468b4320f2f8e",
+    "normalized_input": "reports/observed/retail-forecasting.json"
+  },
+  "transaction-fraud": {
+    "input_folder": "03-transaction-fraud",
+    "input_report": "metrics.json",
+    "input_sha256": "e5781554391a4a548e5542c03767d8c73acc02a432fa8a7d42f46094f9163426",
+    "normalized_input": "reports/observed/transaction-fraud.json"
+  },
+  "predictive-maintenance": {
+    "input_folder": "04-predictive-maintenance",
+    "input_report": "metrics.json",
+    "input_sha256": "2228a23223b558c77f9d27e1757ad98de31bd549c8edd8154cd712123c534673",
+    "normalized_input": "reports/observed/predictive-maintenance.json"
+  },
+  "documind": {
+    "input_folder": "05-documind-ai",
+    "input_report": "metrics.json",
+    "input_sha256": "823e318dc8d81b205bc4457398c2c0a8520dd5428c08ca0cf0e091ba34d478bf",
+    "normalized_input": "reports/observed/documind.json"
+  },
+  "delivery-control-tower": {
+    "input_folder": "01-delivery-sla-control-tower",
+    "input_report": "olist-benchmark.json",
+    "input_sha256": "f26a0ae0064952019995643c8ccbd3458f04dcd238e1b1fc5721d4420ec292be",
+    "normalized_input": "reports/observed/delivery-control-tower.json"
+  }
+}

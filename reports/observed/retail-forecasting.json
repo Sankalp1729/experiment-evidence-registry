@@ -1,0 +1,9 @@
+{
+  "project": "retail-forecasting",
+  "run": "8485bb88baf0e009",
+  "basis": "observed-local",
+  "metrics": {
+    "wape": 0.808161343224011,
+    "simulated_fill": 0.8887596651543229
+  }
+}

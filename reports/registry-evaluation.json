@@ -1,0 +1,148 @@
+{
+  "observed_runs": 6,
+  "passes": 3,
+  "holds": 3,
+  "tampering_detected": true,
+  "run_identity_collision_rejected": true,
+  "runs": [
+    {
+      "project": "credit-scorecard",
+      "status": "pass",
+      "checks": [
+        {
+          "metric": "roc_auc",
+          "value": 0.7234091363095001,
+          "threshold": 0.7,
+          "op": "min",
+          "status": "pass"
+        },
+        {
+          "metric": "score_psi",
+          "value": 0.02249070967273588,
+          "threshold": 0.1,
+          "op": "max",
+          "status": "pass"
+        }
+      ],
+      "report_hash_verified": true,
+      "duplicate_replay": true
+    },
+    {
+      "project": "retail-forecasting",
+      "status": "hold",
+      "checks": [
+        {
+          "metric": "simulated_fill",
+          "value": 0.8887596651543229,
+          "threshold": 0.9,
+          "op": "min",
+          "status": "fail"
+        },
+        {
+          "metric": "wape",
+          "value": 0.808161343224011,
+          "threshold": 0.85,
+          "op": "max",
+          "status": "pass"
+        }
+      ],
+      "report_hash_verified": true,
+      "duplicate_replay": true
+    },
+    {
+      "project": "transaction-fraud",
+      "status": "hold",
+      "checks": [
+        {
+          "metric": "average_precision",
+          "value": 0.7955854979308559,
+          "threshold": 0.75,
+          "op": "min",
+          "status": "pass"
+        },
+        {
+          "metric": "extra_cost_vs_default",
+          "value": 65,
+          "threshold": 0,
+          "op": "max",
+          "status": "fail"
+        }
+      ],
+      "report_hash_verified": true,
+      "duplicate_replay": true
+    },
+    {
+      "project": "predictive-maintenance",
+      "status": "pass",
+      "checks": [
+        {
+          "metric": "rmse_cycles",
+          "value": 15.009968395923451,
+          "threshold": 20,
+          "op": "max",
+          "status": "pass"
+        },
+        {
+          "metric": "test_engines",
+          "value": 100,
+          "threshold": 100,
+          "op": "min",
+          "status": "pass"
+        }
+      ],
+      "report_hash_verified": true,
+      "duplicate_replay": true
+    },
+    {
+      "project": "documind",
+      "status": "hold",
+      "checks": [
+        {
+          "metric": "dense_hit_at_3",
+          "value": 0.9666666666666667,
+          "threshold": 0.9,
+          "op": "min",
+          "status": "pass"
+        },
+        {
+          "metric": "reranked_hit_delta",
+          "value": -0.06666666666666667,
+          "threshold": 0,
+          "op": "min",
+          "status": "fail"
+        }
+      ],
+      "report_hash_verified": true,
+      "duplicate_replay": true
+    },
+    {
+      "project": "delivery-control-tower",
+      "status": "pass",
+      "checks": [
+        {
+          "metric": "ap_lift_over_prevalence",
+          "value": 0.039739376181126225,
+          "threshold": 0,
+          "op": "min",
+          "status": "pass"
+        },
+        {
+          "metric": "backfill_replay_noop",
+          "value": 1,
+          "threshold": 1,
+          "op": "min",
+          "status": "pass"
+        },
+        {
+          "metric": "holdout_orders",
+          "value": 19363,
+          "threshold": 1000,
+          "op": "min",
+          "status": "pass"
+        }
+      ],
+      "report_hash_verified": true,
+      "duplicate_replay": true
+    }
+  ]
+}

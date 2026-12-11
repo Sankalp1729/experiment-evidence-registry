@@ -1,0 +1,9 @@
+{
+  "project": "documind",
+  "run": "823e318dc8d81b20",
+  "basis": "observed-local",
+  "metrics": {
+    "dense_hit_at_3": 0.9666666666666667,
+    "reranked_hit_delta": -0.06666666666666667
+  }
+}

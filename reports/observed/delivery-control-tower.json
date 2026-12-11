@@ -1,0 +1,10 @@
+{
+  "project": "delivery-control-tower",
+  "run": "f26a0ae006495201",
+  "basis": "observed-local",
+  "metrics": {
+    "holdout_orders": 19363,
+    "ap_lift_over_prevalence": 0.039739376181126225,
+    "backfill_replay_noop": 1
+  }
+}

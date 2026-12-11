@@ -1,0 +1,9 @@
+{
+  "credit-scorecard": {"roc_auc": {"op": "min", "value": 0.70}, "score_psi": {"op": "max", "value": 0.10}},
+  "retail-forecasting": {"wape": {"op": "max", "value": 0.85}, "simulated_fill": {"op": "min", "value": 0.90}},
+  "transaction-fraud": {"average_precision": {"op": "min", "value": 0.75}, "extra_cost_vs_default": {"op": "max", "value": 0}},
+  "predictive-maintenance": {"test_engines": {"op": "min", "value": 100}, "rmse_cycles": {"op": "max", "value": 20}},
+  "documind": {"dense_hit_at_3": {"op": "min", "value": 0.90}, "reranked_hit_delta": {"op": "min", "value": 0}},
+  "delivery-control-tower": {"holdout_orders": {"op": "min", "value": 1000}, "ap_lift_over_prevalence": {"op": "min", "value": 0}, "backfill_replay_noop": {"op": "min", "value": 1}},
+  "fixture-classifier": {"average_precision": {"op": "min", "value": 0.80}, "heldout_rows": {"op": "min", "value": 100}}
+}

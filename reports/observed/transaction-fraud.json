@@ -1,0 +1,9 @@
+{
+  "project": "transaction-fraud",
+  "run": "e5781554391a4a54",
+  "basis": "observed-local",
+  "metrics": {
+    "average_precision": 0.7955854979308559,
+    "extra_cost_vs_default": 65
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "project": "credit-scorecard",
+  "run": "ec0c4f5e50c8c6a0",
+  "basis": "observed-local",
+  "metrics": {
+    "roc_auc": 0.7234091363095001,
+    "score_psi": 0.02249070967273588
+  }
+}

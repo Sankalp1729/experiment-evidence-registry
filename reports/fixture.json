@@ -1,0 +1,1 @@
+{"project":"fixture-classifier","run":"example-v1","metrics":{"average_precision":0.78,"heldout_rows":160},"basis":"synthetic-check"}

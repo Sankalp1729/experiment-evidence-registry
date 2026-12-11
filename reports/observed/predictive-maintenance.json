@@ -1,0 +1,9 @@
+{
+  "project": "predictive-maintenance",
+  "run": "2228a23223b558c7",
+  "basis": "observed-local",
+  "metrics": {
+    "test_engines": 100,
+    "rmse_cycles": 15.009968395923451
+  }
+}
