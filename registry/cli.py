@@ -16,6 +16,9 @@ def main():
         operation.add_argument("--policy", type=Path, default=Path("reports/policy.json"))
         if name == "register":
             operation.add_argument("--require-pass", action="store_true", help="Exit with code 2 when a gate is held.")
+            operation.add_argument("--signing-key", type=Path)
+        else:
+            operation.add_argument("--public-key", type=Path)
     cmd.add_parser("history")
     args = parser.parse_args()
     try:
@@ -23,7 +26,8 @@ def main():
             result = history(args.db)
         else:
             operation = register if args.command == "register" else verify
-            result = operation(args.db, args.report, args.policy)
+            key = args.signing_key if args.command == "register" else args.public_key
+            result = operation(args.db, args.report, args.policy, key)
     except (ValueError, OSError, sqlite3.Error) as exc:
         parser.exit(1, f"{exc}\n")
     print(json.dumps(result, indent=2))

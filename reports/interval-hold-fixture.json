@@ -1,0 +1,7 @@
+{
+  "project": "fixture-classifier",
+  "run": "intentional-interval-hold",
+  "basis": "synthetic-check",
+  "metrics": {"average_precision": 0.92},
+  "intervals": {"average_precision": [0.74, 0.98]}
+}

@@ -56,7 +56,9 @@ def finite_number(value):
 
 
 def validate_source(source):
-    if not isinstance(source, dict) or set(source) != {"project", "run", "metrics", "basis"}:
+    required = {"project", "run", "metrics", "basis"}
+    optional = {"provenance", "intervals", "previous"}
+    if not isinstance(source, dict) or not required <= source.keys() <= required | optional:
         raise ValueError("expected project, run, metrics and basis")
     project, run = identity(source["project"]), identity(source["run"])
     metrics, basis = source["metrics"], source["basis"]
@@ -85,16 +87,31 @@ def evaluate(metrics, gates):
     return checks
 
 
-def register(database, report_path, policy_path):
+def register(database, report_path, policy_path, signing_key=None):
     source, source_hash = load_json(report_path)
     policy, policy_hash = load_json(policy_path)
     project, run, metrics, basis = validate_source(source)
-    if not isinstance(policy, dict) or project not in policy:
+    if not isinstance(policy, dict):
+        raise ValueError("Invalid policy object.")
+    v2 = policy.get("version") == 2
+    projects = policy["projects"] if v2 else policy
+    if project not in projects:
         raise ValueError(f"no policy for {project}")
-    checks = evaluate(metrics, policy[project])
+    if v2:
+        from .policy_v2 import evaluate_v2
+
+        if signing_key is None:
+            raise ValueError("A signing key is required for v2 receipts.")
+        checks = evaluate_v2(source, projects[project])
+    else:
+        checks = evaluate(metrics, projects[project])
     result = {"project": project, "run": run, "basis": basis, "source_sha256": source_hash,
               "policy_sha256": policy_hash, "status": "pass" if all(x["status"] == "pass" for x in checks) else "hold",
               "checks": checks}
+    if signing_key is not None:
+        from .signed import sign
+
+        result["signature"] = sign(result, signing_key)
     database.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(database, timeout=20)) as db:
         db.executescript(SCHEMA)
@@ -123,11 +140,16 @@ def history(database: Path):
     return [{**json.loads(payload), "recorded_at": recorded_at} for payload, recorded_at in rows]
 
 
-def verify(database, report_path, policy_path):
+def verify(database, report_path, policy_path, public_key=None):
     source, report_hash = load_json(report_path)
     _, policy_hash = load_json(policy_path)
     project, run, _, _ = validate_source(source)
     with closing(read_database(database)) as db:
-        row = db.execute("SELECT source_sha256, policy_sha256 FROM receipts WHERE project=? AND run=?",
+        row = db.execute("SELECT source_sha256, policy_sha256, result_json FROM receipts WHERE project=? AND run=?",
                          (project, run)).fetchone()
-    return {"project": project, "run": run, "matches": row == (report_hash, policy_hash)}
+    matches = row is not None and row[:2] == (report_hash, policy_hash)
+    if matches and (public_key is not None or "signature" in json.loads(row[2])):
+        from .signed import check
+
+        matches = public_key is not None and check(json.loads(row[2]), public_key)
+    return {"project": project, "run": run, "matches": matches}
