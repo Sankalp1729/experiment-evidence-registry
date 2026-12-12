@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "frozen_on": "2026-12-12",
+  "scope": "Portfolio release checks. Frozen before rebuilding observed inputs. Rules inherited from v1 unless rationale specifies an interval or historical comparison.",
+  "projects": {
+    "credit-scorecard": {
+      "ranking_floor": {
+        "metric": "roc_auc",
+        "op": "lower_bound_min",
+        "value": 0.7,
+        "rationale": "Require the bootstrap lower bound to clear the v1 point threshold."
+      },
+      "score_drift": {
+        "metric": "score_psi",
+        "op": "max",
+        "value": 0.1,
+        "rationale": "Retain the v1 score drift limit."
+      },
+      "comparable_release_regression": {
+        "metric": "roc_auc",
+        "op": "delta_min",
+        "value": -0.01,
+        "rationale": "Allow at most one AUC point decline relative to the previous fuzzy scorecard on the same holdout."
+      }
+    },
+    "transaction-fraud": {
+      "ap_floor": {
+        "metric": "average_precision",
+        "op": "min",
+        "value": 0.75,
+        "rationale": "Retain the minimum discrimination check."
+      },
+      "cost_reduction": {
+        "metric": "extra_cost_vs_default",
+        "op": "upper_bound_max",
+        "value": 0,
+        "rationale": "Hold promotion if the upper paired cost bound allows increased cost."
+      }
+    },
+    "retail-forecasting": {
+      "wape_limit": {
+        "metric": "wape",
+        "op": "upper_bound_max",
+        "value": 0.85,
+        "rationale": "Apply the prior error ceiling to the upper weekly bootstrap bound."
+      },
+      "service_target": {
+        "metric": "simulated_fill",
+        "op": "min",
+        "value": 0.9,
+        "rationale": "Require realised simulated fill from the validation-frozen policy."
+      }
+    },
+    "predictive-maintenance": {
+      "engine_count": {
+        "metric": "test_engines",
+        "op": "min",
+        "value": 100,
+        "rationale": "Preserve the minimum FD001 benchmark size."
+      },
+      "rmse_limit": {
+        "metric": "rmse_cycles",
+        "op": "max",
+        "value": 20,
+        "rationale": "Keep the v1 FD001 error ceiling for the ten-seed mean."
+      }
+    },
+    "documind": {
+      "retrieval_floor": {
+        "metric": "dense_hit_at_3",
+        "op": "lower_bound_min",
+        "value": 0.9,
+        "rationale": "Apply the prior dense threshold to its bootstrap lower bound."
+      },
+      "reranker_promotion": {
+        "metric": "reranked_hit_delta",
+        "op": "lower_bound_min",
+        "value": 0,
+        "rationale": "Require the paired interval to rule out lower Hit@3 before promotion."
+      }
+    },
+    "delivery-control-tower": {
+      "minimum_support": {
+        "metric": "holdout_orders",
+        "op": "min",
+        "value": 1000,
+        "rationale": "Carry forward the v1 minimum holdout size."
+      },
+      "lift_vs_prevalence": {
+        "metric": "ap_lift_over_prevalence",
+        "op": "min",
+        "value": 0,
+        "rationale": "Require the validation-selected ranker to meet or exceed prevalence AP."
+      },
+      "repeat_batch": {
+        "metric": "backfill_replay_noop",
+        "op": "min",
+        "value": 1,
+        "rationale": "Require the frozen predecessor replay check to be idempotent."
+      }
+    },
+    "fixture-classifier": {
+      "ap_floor": {
+        "metric": "average_precision",
+        "op": "lower_bound_min",
+        "value": 0.8,
+        "rationale": "The synthetic negative fixture proves that a high point cannot bypass a weak bound."
+      }
+    }
+  }
+}

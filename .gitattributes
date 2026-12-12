@@ -1,0 +1,4 @@
+/reports/*.json text eol=lf
+/reports/stage-b5-*/*.json text eol=lf
+/reports/stage-b5-*/observed/*.json text eol=lf
+/reports/*.pem text eol=lf
