@@ -1,0 +1,22 @@
+{
+  "project": "retail-forecasting",
+  "run": "b5-fdf003ebefdf3c1f",
+  "basis": "observed-local",
+  "metrics": {
+    "wape": 0.8168050375951983,
+    "simulated_fill": 0.973135634225719,
+    "retrospective_matched_stock": 42500.659089446584
+  },
+  "intervals": {
+    "wape": [
+      0.7888950779118842,
+      0.8457351054004477
+    ]
+  },
+  "previous": {},
+  "provenance": {
+    "path": "04-retail-demand-forecast-inventory/reports/stage-b4-2026-12-12.json",
+    "sha256": "5170add79a95e6a116499cc637d8663f163ee8b65a91a242d82f59c218403546",
+    "line_endings": "LF-normalized"
+  }
+}

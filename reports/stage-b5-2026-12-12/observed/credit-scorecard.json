@@ -1,0 +1,28 @@
+{
+  "project": "credit-scorecard",
+  "run": "b5-b82e7f6f897decd2",
+  "basis": "observed-local",
+  "metrics": {
+    "roc_auc": 0.7252226136985471,
+    "score_psi": 0.024852746914745642
+  },
+  "intervals": {
+    "roc_auc": [
+      0.7110793157407415,
+      0.7403010128338429
+    ]
+  },
+  "previous": {
+    "roc_auc": 0.7234091363095001
+  },
+  "provenance": {
+    "path": "03-lendingclub-credit-risk-scorecard/reports/stage-b2-2026-12-11/summary.json",
+    "sha256": "ea98ce45065245eca920fbe0574192a240539fda6cf2b738463a452fbacf32ac",
+    "line_endings": "LF-normalized",
+    "previous_release": {
+      "path": "lendingclub-credit-risk-scorecard/artifacts/metrics.json",
+      "sha256": "3dc10b5eb92c806b237d5dbb5c557274ac563440799436c73fbc88c7934dfa7c",
+      "line_endings": "LF-normalized"
+    }
+  }
+}

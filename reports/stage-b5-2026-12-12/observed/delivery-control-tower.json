@@ -1,0 +1,17 @@
+{
+  "project": "delivery-control-tower",
+  "run": "b5-9ff0228bf6d61e6b",
+  "basis": "observed-local",
+  "metrics": {
+    "holdout_orders": 19363,
+    "ap_lift_over_prevalence": 0.039739376181126225,
+    "backfill_replay_noop": 1
+  },
+  "intervals": {},
+  "previous": {},
+  "provenance": {
+    "path": "01-delivery-sla-control-tower/reports/stage-b6-2026-12-12.json",
+    "sha256": "acadcf58994adf2820ed33ef6aaa9136e05fbde41becee580349365043a7a560",
+    "line_endings": "LF-normalized"
+  }
+}

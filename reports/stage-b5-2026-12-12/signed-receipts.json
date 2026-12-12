@@ -1,0 +1,218 @@
+[
+  {
+    "project": "credit-scorecard",
+    "run": "b5-b82e7f6f897decd2",
+    "basis": "observed-local",
+    "source_sha256": "a41610fe93c03537fa943e17d2cb8068a727a38e37d8d4609e7b113209b0aa7b",
+    "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+    "status": "pass",
+    "checks": [
+      {
+        "id": "comparable_release_regression",
+        "metric": "roc_auc",
+        "op": "delta_min",
+        "value": 0.0018134773890470246,
+        "threshold": -0.01,
+        "rationale": "Allow at most one AUC point decline relative to the previous fuzzy scorecard on the same holdout.",
+        "status": "pass"
+      },
+      {
+        "id": "ranking_floor",
+        "metric": "roc_auc",
+        "op": "lower_bound_min",
+        "value": 0.7110793157407415,
+        "threshold": 0.7,
+        "rationale": "Require the bootstrap lower bound to clear the v1 point threshold.",
+        "status": "pass"
+      },
+      {
+        "id": "score_drift",
+        "metric": "score_psi",
+        "op": "max",
+        "value": 0.024852746914745642,
+        "threshold": 0.1,
+        "rationale": "Retain the v1 score drift limit.",
+        "status": "pass"
+      }
+    ],
+    "signature": {
+      "algorithm": "ed25519",
+      "key_sha256": "1749309e9cdbe11b45ca908eedb1855f97fce9761a1b91c39f4812f49ee25e3e",
+      "value": "+pKhSRUi2bM8nB/LFQGZJ4CvpaFSOp7uO9Lvmpq/JCaHBemOFiZJmpi03d+qulOXxwSWLlPmM/IVu4JM/no1Bg=="
+    }
+  },
+  {
+    "project": "transaction-fraud",
+    "run": "b5-0f74c8fb6b757659",
+    "basis": "observed-local",
+    "source_sha256": "95b4d440f54922bf501cfcbdd12b75fc575f7000884c80c30b8ff2a24eb29e5e",
+    "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+    "status": "hold",
+    "checks": [
+      {
+        "id": "ap_floor",
+        "metric": "average_precision",
+        "op": "min",
+        "value": 0.7951561255630148,
+        "threshold": 0.75,
+        "rationale": "Retain the minimum discrimination check.",
+        "status": "pass"
+      },
+      {
+        "id": "cost_reduction",
+        "metric": "extra_cost_vs_default",
+        "op": "upper_bound_max",
+        "value": 160.0,
+        "threshold": 0,
+        "rationale": "Hold promotion if the upper paired cost bound allows increased cost.",
+        "status": "fail"
+      }
+    ],
+    "signature": {
+      "algorithm": "ed25519",
+      "key_sha256": "1749309e9cdbe11b45ca908eedb1855f97fce9761a1b91c39f4812f49ee25e3e",
+      "value": "brFy573dTrNhWbiZIH3hqHq8D5w3W/KKIqnPno7Q0hRAam0pbs0dQ2+d6/h5U293FhxbsTDVh4F+OjKFMwsiAQ=="
+    }
+  },
+  {
+    "project": "retail-forecasting",
+    "run": "b5-fdf003ebefdf3c1f",
+    "basis": "observed-local",
+    "source_sha256": "390f357b4ec14c5f70b84b4db4c84bec73a03bcde2caa06d97358f1e21d7d6ac",
+    "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+    "status": "pass",
+    "checks": [
+      {
+        "id": "service_target",
+        "metric": "simulated_fill",
+        "op": "min",
+        "value": 0.973135634225719,
+        "threshold": 0.9,
+        "rationale": "Require realised simulated fill from the validation-frozen policy.",
+        "status": "pass"
+      },
+      {
+        "id": "wape_limit",
+        "metric": "wape",
+        "op": "upper_bound_max",
+        "value": 0.8457351054004477,
+        "threshold": 0.85,
+        "rationale": "Apply the prior error ceiling to the upper weekly bootstrap bound.",
+        "status": "pass"
+      }
+    ],
+    "signature": {
+      "algorithm": "ed25519",
+      "key_sha256": "1749309e9cdbe11b45ca908eedb1855f97fce9761a1b91c39f4812f49ee25e3e",
+      "value": "7xr8ejP3KdSTK5ldHtSesBJ0K3hd0v0As1NnvGMK3gBBRzXu9vwU0YOs83rTyVptp2Yq6ZDvaXDb540XDI22BQ=="
+    }
+  },
+  {
+    "project": "predictive-maintenance",
+    "run": "b5-294e2c6a55f1f2ca",
+    "basis": "observed-local",
+    "source_sha256": "12d81cb711eefd6bffe21fccff4f07f2557ff2b5805a04ba367a5c7495b608fd",
+    "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+    "status": "pass",
+    "checks": [
+      {
+        "id": "engine_count",
+        "metric": "test_engines",
+        "op": "min",
+        "value": 100,
+        "threshold": 100,
+        "rationale": "Preserve the minimum FD001 benchmark size.",
+        "status": "pass"
+      },
+      {
+        "id": "rmse_limit",
+        "metric": "rmse_cycles",
+        "op": "max",
+        "value": 15.295465935974724,
+        "threshold": 20,
+        "rationale": "Keep the v1 FD001 error ceiling for the ten-seed mean.",
+        "status": "pass"
+      }
+    ],
+    "signature": {
+      "algorithm": "ed25519",
+      "key_sha256": "1749309e9cdbe11b45ca908eedb1855f97fce9761a1b91c39f4812f49ee25e3e",
+      "value": "qiOW/tzWgJShyUWLkA5zGoU9JQWWPD6ngEH5gwmjZy0TNXCb7KRuK8P82Q9NC9mbTfq43FdS2yLzvPp8naS7DA=="
+    }
+  },
+  {
+    "project": "delivery-control-tower",
+    "run": "b5-9ff0228bf6d61e6b",
+    "basis": "observed-local",
+    "source_sha256": "1c49ba13bea60d2d29b3eeb4c2e333b288040b794c644a3090463e41af65146b",
+    "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+    "status": "pass",
+    "checks": [
+      {
+        "id": "lift_vs_prevalence",
+        "metric": "ap_lift_over_prevalence",
+        "op": "min",
+        "value": 0.039739376181126225,
+        "threshold": 0,
+        "rationale": "Require the validation-selected ranker to meet or exceed prevalence AP.",
+        "status": "pass"
+      },
+      {
+        "id": "minimum_support",
+        "metric": "holdout_orders",
+        "op": "min",
+        "value": 19363,
+        "threshold": 1000,
+        "rationale": "Carry forward the v1 minimum holdout size.",
+        "status": "pass"
+      },
+      {
+        "id": "repeat_batch",
+        "metric": "backfill_replay_noop",
+        "op": "min",
+        "value": 1,
+        "threshold": 1,
+        "rationale": "Require the frozen predecessor replay check to be idempotent.",
+        "status": "pass"
+      }
+    ],
+    "signature": {
+      "algorithm": "ed25519",
+      "key_sha256": "1749309e9cdbe11b45ca908eedb1855f97fce9761a1b91c39f4812f49ee25e3e",
+      "value": "vxR4P5dzq522iTG8N2aFeCS+cTyEEmBWXtsQ7JkJh4oKjWdwZm3AU7KKBOwcQ7q2TclLvEWQIy70rouJeofcAA=="
+    }
+  },
+  {
+    "project": "documind",
+    "run": "b5-7ba577573b704dfd",
+    "basis": "observed-local",
+    "source_sha256": "9929b9ba12c8123ce2ea5e71c78ed2227f0f27a60dc5f34a43626bf97f3cb915",
+    "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+    "status": "hold",
+    "checks": [
+      {
+        "id": "reranker_promotion",
+        "metric": "reranked_hit_delta",
+        "op": "lower_bound_min",
+        "value": -0.05815663474692199,
+        "threshold": 0,
+        "rationale": "Require the paired interval to rule out lower Hit@3 before promotion.",
+        "status": "fail"
+      },
+      {
+        "id": "retrieval_floor",
+        "metric": "dense_hit_at_3",
+        "op": "lower_bound_min",
+        "value": 0.9642857142857143,
+        "threshold": 0.9,
+        "rationale": "Apply the prior dense threshold to its bootstrap lower bound.",
+        "status": "pass"
+      }
+    ],
+    "signature": {
+      "algorithm": "ed25519",
+      "key_sha256": "1749309e9cdbe11b45ca908eedb1855f97fce9761a1b91c39f4812f49ee25e3e",
+      "value": "fSk2OJYfuh3o47CaypIj0RAKDEO+9xX12NAVqCcVcfB10kImvVQOvWQKpgn+c+MXfAyIBCiFmrVXCbtOe0/fDw=="
+    }
+  }
+]

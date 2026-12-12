@@ -1,0 +1,16 @@
+{
+  "project": "predictive-maintenance",
+  "run": "b5-294e2c6a55f1f2ca",
+  "basis": "observed-local",
+  "metrics": {
+    "test_engines": 100,
+    "rmse_cycles": 15.295465935974724
+  },
+  "intervals": {},
+  "previous": {},
+  "provenance": {
+    "path": "06-cmapss-fd001-rul/reports/stage-b1-2026-12-11/summary.json",
+    "sha256": "8b5a42e54b6db27439d5e68d824978bf8e4c6060cf91a197e8bb0cd566b3064c",
+    "line_endings": "LF-normalized"
+  }
+}

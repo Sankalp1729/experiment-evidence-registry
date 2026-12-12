@@ -1,0 +1,25 @@
+{
+  "project": "documind",
+  "run": "b5-7ba577573b704dfd",
+  "basis": "observed-local",
+  "metrics": {
+    "dense_hit_at_3": 0.9882352941176471,
+    "reranked_hit_delta": -0.02352941176470591
+  },
+  "intervals": {
+    "dense_hit_at_3": [
+      0.9642857142857143,
+      1.0
+    ],
+    "reranked_hit_delta": [
+      -0.05815663474692199,
+      0.0
+    ]
+  },
+  "previous": {},
+  "provenance": {
+    "path": "DocuMind-AI/benchmarks/documind-phase5/artifacts/phase5-summary-2026-12-11.json",
+    "sha256": "61d99c38e9cbdaf2b86a116c7d297b61c8ba48e6346f64e57a35c36debe3f019",
+    "line_endings": "LF-normalized"
+  }
+}

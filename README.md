@@ -6,7 +6,26 @@ Turn saved experiment summaries into release gates that can be traced back to ex
 
 ## Decision
 
-Release when all project gates pass. Policy v1 applies point thresholds to saved metrics. For example, it sets a credit AUC floor of 0.70 and a PSI ceiling of 0.10. An interval-aware policy and threshold sensitivity remain separate work.
+Release when all project gates pass. Policy v2 uses conservative uncertainty bounds where benchmark intervals exist and checks the credit model against its comparable prior release. The generated source records identify each benchmark path and its LF-normalized SHA-256.
+
+## Stage B5 signed decisions
+
+| Benchmark | Policy v2 |
+| --- | --- |
+| LendingClub scorecard | Pass |
+| Retail forecasting | Pass |
+| C-MAPSS FD001 | Pass |
+| Delivery SLA predecessor | Pass |
+| Transaction fraud | Hold |
+| DocuMind reranker | Hold |
+
+The newer fraud cost point moved from 65 units above the default to 75 below it. Its upper paired confidence bound still permits increased cost, so the promotion decision is a hold. DocuMind's dense retrieval passed its floor. The reranker stayed on hold because the paired interval allows a lower Hit@3. The two-year retail study passed the simulated service floor under the deployed validation buffer, with its stock trade-off visible in the source study.
+
+[Frozen policy v2](reports/policy-v2.json) · [Generated observed inputs](reports/stage-b5-2026-12-12/observed) · [Signed receipts](reports/stage-b5-2026-12-12/signed-receipts.json) · [Run and hash receipt](reports/stage-b5-2026-12-12/run.json)
+
+Install `requirements-signing-lock.txt` to use signed operations. The evaluation key stays in the operator's local key directory. Its public counterpart verifies the canonical receipt, including the evidence hash, policy hash and gate result. A valid signature establishes integrity under that key. Benchmark quality depends on the input reports and their evaluation design. [Evaluation public key](reports/stage-b5-signing-key.pub.pem)
+
+The reusable `registry-gate` action adapts saved JSON, registers a signed receipt in an isolated temporary ledger and verifies it. Strict promotion exits with code 2 on any hold. Audit mode checks an explicitly expected decision for an experiment that the portfolio keeps visible. The synthetic weak-bound fixture verifies strict failure.
 
 ## What did not work
 

@@ -1,0 +1,21 @@
+{
+  "project": "transaction-fraud",
+  "run": "b5-0f74c8fb6b757659",
+  "basis": "observed-local",
+  "metrics": {
+    "average_precision": 0.7951561255630148,
+    "extra_cost_vs_default": -75
+  },
+  "intervals": {
+    "extra_cost_vs_default": [
+      -490.0,
+      160.0
+    ]
+  },
+  "previous": {},
+  "provenance": {
+    "path": "05-transaction-fraud-scoring/reports/stage-b3-2026-12-12.json",
+    "sha256": "41d8125b09f69bc4fed68d926c9747410e4f705af74fdd372291b20f84dcc0bf",
+    "line_endings": "LF-normalized"
+  }
+}

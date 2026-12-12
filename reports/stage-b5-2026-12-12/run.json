@@ -1,0 +1,21 @@
+{
+  "command": "python -m registry.source_inputs --portfolio <portfolio-dir> --documind <phase5-json> --key <local-private-key> --public-key reports/stage-b5-signing-key.pub.pem --output reports/stage-b5-2026-12-12 --db runtime/stage-b5-2026-12-12.sqlite",
+  "source_commit": "4ba63c5535b40554dc0627b2e444dd73efd06403",
+  "policy_commit": "f598a13c9d06679544544bb3004a05f73430b4c3",
+  "policy_sha256": "491316315be49131ca351a33f9c096e084b47e6d267fb25da62510bbba1f55ad",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "cryptography": "51.0.1"
+  },
+  "measurement": "deterministic transformations of saved aggregates",
+  "fixture_exit_code": 2,
+  "files": {
+    "observed/credit-scorecard.json": "a41610fe93c03537fa943e17d2cb8068a727a38e37d8d4609e7b113209b0aa7b",
+    "observed/delivery-control-tower.json": "1c49ba13bea60d2d29b3eeb4c2e333b288040b794c644a3090463e41af65146b",
+    "observed/documind.json": "9929b9ba12c8123ce2ea5e71c78ed2227f0f27a60dc5f34a43626bf97f3cb915",
+    "observed/predictive-maintenance.json": "12d81cb711eefd6bffe21fccff4f07f2557ff2b5805a04ba367a5c7495b608fd",
+    "observed/retail-forecasting.json": "390f357b4ec14c5f70b84b4db4c84bec73a03bcde2caa06d97358f1e21d7d6ac",
+    "observed/transaction-fraud.json": "95b4d440f54922bf501cfcbdd12b75fc575f7000884c80c30b8ff2a24eb29e5e",
+    "signed-receipts.json": "f927d9a6f885d73872548bccefdaae1bb684a728e6345812050f9c14bd3794b4"
+  }
+}
